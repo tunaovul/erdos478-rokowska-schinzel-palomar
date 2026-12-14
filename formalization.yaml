@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Rokowska–Schinzel theorem on distinct factorials modulo p (Erdős Problem 478)"
+  description: >-
+    Let A_p be the set of residues k! mod p for 1 ≤ k < p. Erdős Problem 478
+    asks whether |A_p| ~ (1 - 1/e)p; it is open. Wilson's theorem gives
+    |A_p| ≤ p - 2, with equality exactly when 2!, 3!, ..., (p-1)! are
+    pairwise distinct modulo p, and no prime p > 5 with this property is
+    known. Rokowska and Schinzel (1960) proved that such a prime satisfies
+    p ≡ 5 (mod 8) and that the one nonzero residue these factorials miss is
+    -((p-1)/2)!; in a remark after the proof they add that 5 is not a square
+    and -23 is a square modulo p. This formalization proves all four
+    conclusions. Wilson's theorem gives k!(p-1-k)! ≡ (-1)^(k+1); with
+    m = (p-1)/2 this rules out m odd, and pairing k with p-1-k evaluates the
+    product of all the factorials, which times the missing residue is -1. A
+    square root of 5 would give a root of x(x+1) = 1 and hence a collision
+    (j+2)! ≡ j!; a root of x(x+1)(x+2) = 1 would give (j+3)! ≡ j!. So
+    y³ - y - 1 has no root modulo p, and the Frobenius map, which permutes
+    its three roots in the algebraic closure cyclically, fixes the product of
+    their differences, whose square is the discriminant -23.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A07", "11B65", "11A15"]
+
+sources:
+  - title: "Sur un problème de M. Erdös"
+    authors:
+      - "B. Rokowska"
+      - "A. Schinzel"
+    id: "https://www.e-periodica.ch/view/edm-001/1960/15/144"
+    type: paper
+    location: "Elemente der Mathematik 15 (1960), 84-85"
+    relationship: formalizes
+    note: >-
+      The theorem of the note gives p ≡ 5 (mod 8) and that no k! with
+      2 ≤ k ≤ p - 1 is congruent to -((p-1)/2)!; its proof shows that the
+      factorials miss exactly one nonzero residue. The conditions on 5 and
+      -23 are the remark after the proof. The formal statement was written
+      from secondary sources (Guy, Trudgian) and compared with the note
+      afterwards; it states all four conclusions. The Lean proof was written
+      without access to the note, and for the -23 condition it proves the
+      needed case of the Voronoi–Skolem theorem that the note cites.
+    author_endorsement: not-contacted
+  - title: "There are no socialist primes less than 10^9"
+    authors:
+      - "T. Trudgian"
+    id: "arXiv:1310.6403"
+    type: paper
+    location: "Integers 14 (2014), A63"
+    relationship: background
+    note: >-
+      Shows by computation that no prime 5 < p < 10^9 has distinct factorials
+      2!, ..., (p-1)! modulo p, and states the Rokowska–Schinzel conditions.
+      One of the secondary sources from which the statement was written.
+    author_endorsement: not-contacted
+  - title: "Unsolved Problems in Number Theory"
+    authors:
+      - "R. K. Guy"
+    type: book
+    location: "3rd edition, Springer (2004), problem F11"
+    relationship: background
+    note: "One of the secondary sources from which the statement was written."
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #478"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/478"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/478"
+    relationship: background
+    note: >-
+      The problem asks whether |A_p| ~ (1 - 1/e)p, which is open and not
+      addressed here. The page states the Rokowska–Schinzel conditions on a
+      prime with distinct factorials.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/478.lean"
+    relationship: other
+    note: >-
+      States the open question of Erdős Problem 478 as Erdos478.erdos_478 and
+      cites the Rokowska–Schinzel note without stating its theorem. The
+      statement here uses Mathlib only and has no formal-conjectures
+      counterpart.
+  - id: "https://github.com/tunaovul/erdos478-rokowska-schinzel-lean/tree/77b3cee805206065a75318a74a48bb8a28ea2063"
+    relationship: other
+    note: >-
+      The same proof on Lean v4.33.1, built in a project that depends on
+      formal-conjectures (commit 54914c8e) for its Mathlib. This repository
+      is a port of it to Lean v4.35.0, the module system and Mathlib alone;
+      the mathematical argument and the proof text are unchanged.
+  - id: "https://github.com/vincentkoc/solved-conjectures/blob/e7ad3b75c49035de9080878d293723e4cb8c8c18/research/erdos/478/Erdos478FactorialCollisions.lean"
+    relationship: independent
+    note: >-
+      Proves |A_p| ≤ p - 4 for every prime p > 5 such that 5 is a square
+      modulo p, which implies the conclusion that 5 is not a square here. The
+      same directory proves the reflection identity k!(p-1-k)! ≡ (-1)^(k+1).
+      The directory was later removed from the repository's main branch and
+      remains in its history.
+
+status:
+  scope: >-
+    Formalizes, for every prime p > 5 such that k ↦ k! mod p is injective on
+    {2, ..., p - 1}: p % 8 = 5, 5 is not a square in ZMod p, -23 is a square
+    in ZMod p, and a nonzero x : ZMod p differs from every k! with
+    2 ≤ k ≤ p - 1 exactly when x = -((p-1)/2)!. The open question of Erdős
+    Problem 478, the existence of such primes, and the numerical searches
+    are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the complete proof (396 lines) in one blind session of about 15
+        minutes, with 5 compile cycles. The session had Lean compiler feedback
+        through a Lean language-server tool and used a research harness with
+        a locked statement, kernel-checked verification and standard axioms
+        only.
+      cost:
+        wall_time: "about 15 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Blind attempt: the session received the locked statement only, in a
+        separate working copy without the literature dossier, and no proof
+        sketch.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Orchestration, cleanup and documentation, and the port of the proof
+        to this Palomar layout (module system, Lean v4.35.0).
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The human chose the target and approved
+    the formal statement before any proving; an AI agent wrote the proof, and
+    the Lean kernel checked it. The tools used are Lean 4 and Mathlib, Claude
+    Code, and the harness described above.
+
+fidelity:
+  divergences: >-
+    The note's numbered theorem gives p ≡ 5 (mod 8) and that -((p-1)/2)! is
+    not a factorial; the statement here also includes the remark's
+    conditions on 5 and -23, and states the missing residue as an
+    equivalence (a nonzero residue is missed exactly when it equals
+    -((p-1)/2)!), which combines the theorem with a step of its proof. The
+    remark gives (-23/p) ≠ -1, which is IsSquare (-23 : ZMod p); since
+    p ≡ 5 (mod 8) excludes p = 23, this is (-23/p) = 1. As in the note,
+    p > 5 is a hypothesis.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The formal
+    statement was approved by the human maintainer before proving, after its
+    paraphrase and edge cases were shown, and was afterwards compared with
+    the 1960 note, which it matches.
+
+alignment:
+  namespace: "Erdos478RS"
+  statements:
+    - source: "Rokowska and Schinzel, Elem. Math. 15 (1960), the theorem and the remark after its proof"
+      lean: "Erdos478RS.erdos_478_rokowska_schinzel"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every p : ℕ with p.Prime, 5 < p and Set.InjOn (fun k : ℕ =>
+        (k.factorial : ZMod p)) (Set.Icc 2 (p - 1)): p % 8 = 5,
+        ¬ IsSquare (5 : ZMod p), IsSquare (-23 : ZMod p), and for every
+        x : ZMod p with x ≠ 0, (∀ k ∈ Finset.Icc 2 (p - 1),
+        (k.factorial : ZMod p) ≠ x) ↔ x = -(((p - 1) / 2).factorial : ZMod p).
+
+acknowledgements: >-
+  Mathlib.
