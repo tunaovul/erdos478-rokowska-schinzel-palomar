@@ -23,7 +23,7 @@ theorem Erdos478RS.erdos_478_rokowska_schinzel :
           x = -(((p - 1) / 2).factorial : ZMod p))
 ```
 
-The hypothesis says that $k \mapsto k! \bmod p$ is injective on $\{2, \ldots, p-1\}$. Since $p > 5$,
+The hypothesis says that $k \mapsto k! \bmod p$ is injective on $\lbrace 2, \ldots, p-1\rbrace$. Since $p > 5$,
 `¬ IsSquare (5 : ZMod p)` is the Legendre symbol condition $(\frac{5}{p}) = -1$. Since
 $p \equiv 5 \pmod 8$ rules out $p = 23$, `IsSquare (-23 : ZMod p)` is $(\frac{-23}{p}) = 1$. The
 last clause says that a nonzero residue is missed by all of $2!, \ldots, (p-1)!$ exactly when it
@@ -57,7 +57,7 @@ Edge cases:
 
 Write $m = (p-1)/2$.
 
-1. Reflection. Wilson's theorem gives $k!\,(p-1-k)! \equiv (-1)^{k+1}$ for $0 \le k \le p - 1$. At
+1. Reflection. Wilson's theorem gives $k!\thinspace (p-1-k)! \equiv (-1)^{k+1}$ for $0 \le k \le p - 1$. At
    $k = m$ this is $(m!)^2 \equiv (-1)^{m+1}$.
 2. Collisions. If $a < b \le p - 1$ with $b \ge 2$ and $a! \equiv b!$, the hypothesis and
    $(p-2)! \equiv 1$ force $a \le 1$ and $b = p - 2$.
@@ -66,7 +66,7 @@ Write $m = (p-1)/2$.
 4. The missing residue. The $p - 2$ factorials are distinct and nonzero, so they miss exactly one
    nonzero residue $r$. The product of all nonzero residues is $-1$, so $r$ times the product of
    all the factorials is $-1$. Pairing $k$ with $p - 1 - k$ evaluates that product as
-   $m!\,(-1)^{m/2}$. Since $(m!)^2 \equiv -1$, the case $m/2$ even gives $r \equiv m!$, which is
+   $m!\thinspace (-1)^{m/2}$. Since $(m!)^2 \equiv -1$, the case $m/2$ even gives $r \equiv m!$, which is
    not missing. So $m/2$ is odd, $p = 2m + 1 \equiv 5 \pmod 8$ and $r \equiv -m!$.
 5. $5$ is not a square. If $s^2 \equiv 5$, then $x = (s-1)/2$ satisfies $x(x+1) \equiv 1$, and the
    least representative $j + 1$ of $x$ gives $(j+2)! \equiv j!$. Step 2 would then give
@@ -111,13 +111,13 @@ The mathematics is Rokowska's and Schinzel's. One of the four conclusions, that 
 square, also follows from an earlier Lean result:
 [`Erdos478FactorialCollisions.lean`](https://github.com/vincentkoc/solved-conjectures/blob/e7ad3b75c49035de9080878d293723e4cb8c8c18/research/erdos/478/Erdos478FactorialCollisions.lean)
 in vincentkoc/solved-conjectures proves $|A_p| \le p - 4$ for every prime $p > 5$ such that $5$ is
-a square modulo $p$, where $A_p = \{k! \bmod p : 1 \le k < p\}$.
+a square modulo $p$, where $A_p = \lbrace k! \bmod p : 1 \le k < p\rbrace$.
 
 ## References
 
 - B. Rokowska and A. Schinzel, *Sur un problème de M. Erdös*, Elem. Math. 15 (1960), 84–85.
   [e-periodica](https://www.e-periodica.ch/view/edm-001/1960/15/144)
-- T. Trudgian, *There are no socialist primes less than $10^9$*, Integers 14 (2014), A63.
+- T. Trudgian, There are no socialist primes less than $10^9$, Integers 14 (2014), A63.
   [arXiv:1310.6403](https://arxiv.org/abs/1310.6403)
 - V. Andrejić and M. Tatarevic, *On distinct residues of factorials* (2016).
   [arXiv:1603.04086](https://arxiv.org/abs/1603.04086)
